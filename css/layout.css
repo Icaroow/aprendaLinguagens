@@ -1,0 +1,137 @@
+/* layout.css — estrutura da página: barra lateral, menu no celular, área principal. */
+
+.pular {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--superficie);
+  color: var(--tinta);
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--foco);
+  border-radius: var(--raio);
+}
+.pular:focus { top: 0.5rem; }
+
+.app {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ---------- Barra lateral ---------- */
+
+.barra {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 1rem;
+  border-right: 1px solid var(--linha);
+  background: var(--superficie);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--tinta);
+  padding: 0 0.5rem;
+}
+.marca:hover { color: var(--tinta); }
+.marca-nome { font-family: var(--fonte-texto); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
+.marca-lampadas { display: inline-flex; gap: 4px; }
+.marca-lampadas span {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--lampada-apagada);
+  box-shadow: inset 0 0 0 1px var(--lampada-borda);
+}
+.marca-lampadas span.acesa { background: var(--acento); box-shadow: 0 0 6px var(--brilho); }
+
+.botao-menu { display: none; }
+
+.navegacao { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.navegacao ul { list-style: none; padding: 0; margin: 0; }
+.navegacao li + li { margin-top: 2px; }
+.navegacao a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--raio);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 0.97rem;
+}
+.navegacao a:hover { background: var(--superficie-2); }
+.navegacao a[aria-current="page"] {
+  background: var(--acento-suave);
+  color: var(--acento-forte);
+  font-weight: 600;
+}
+[data-tema="escuro"] .navegacao a[aria-current="page"] { color: var(--acento); }
+
+.navegacao-rodape { margin-top: auto; padding: 1rem 0.25rem 0; border-top: 1px solid var(--linha); }
+.situacao-salvamento { font-size: 0.82rem; color: var(--tinta-2); margin: 0.75rem 0 0; }
+
+/* ---------- Área principal ---------- */
+
+.principal {
+  padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+  min-width: 0;
+}
+.principal:focus { outline: none; }
+
+.tela { max-width: 64rem; }
+.tela-estreita { max-width: var(--medida); }
+
+.migalhas { font-size: 0.9rem; color: var(--tinta-2); margin-bottom: 1rem; }
+.migalhas ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.migalhas li + li { margin-top: 0; }
+.migalhas li + li::before { content: "/"; margin-right: 0.5rem; color: var(--linha-forte); }
+.migalhas a { color: var(--tinta-2); }
+
+.cabecalho-tela { margin-bottom: 2rem; }
+.cabecalho-tela .sobretitulo { color: var(--tinta-2); font-size: 0.95rem; margin: 0 0 0.35rem; }
+.cabecalho-tela .linha-fina { color: var(--tinta-2); font-size: 1.05rem; max-width: var(--medida); }
+
+/* ---------- Celular e janelas estreitas ---------- */
+
+@media (max-width: 56rem) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+
+  .barra {
+    position: sticky;
+    z-index: 20;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    padding: 0.75rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .botao-menu {
+    display: inline-flex;
+    align-items: center;
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+
+  .navegacao { display: none; width: 100%; padding-top: 0.75rem; }
+  .navegacao.aberta { display: flex; }
+
+  .principal { padding-top: 1.75rem; }
+  h1 { font-size: 1.8rem; }
+  html { scroll-padding-top: 5rem; }
+}

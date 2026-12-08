@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprenda C</title>
+  <meta name="description" content="Plataforma pessoal para aprender programação do zero, nas linguagens C e Elixir. A personal platform to learn programming from scratch, in C and Elixir.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23004482'/%3E%3Ccircle cx='8' cy='16' r='3.5' fill='%232b5f94'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23a3cbf2'/%3E%3Ccircle cx='24' cy='16' r='3.5' fill='%232b5f94'/%3E%3C/svg%3E">
+  <script>
+    /* Aplica idioma, tema e tamanho do texto antes de desenhar a página, sem piscar. */
+    (function () {
+      var tema = 'auto', escala = 1, idioma = null;
+      try {
+        var salvo = JSON.parse(localStorage.getItem('aprenda-c:v1') || 'null');
+        if (salvo && salvo.preferencias) {
+          tema = salvo.preferencias.tema || 'auto';
+          escala = salvo.preferencias.escala || 1;
+          idioma = salvo.preferencias.idioma || null;
+        }
+      } catch (e) { /* sem armazenamento: usa o padrão */ }
+      if (!idioma) idioma = /^en\b/i.test(navigator.language || '') ? 'en' : 'pt';
+      if (tema === 'auto') tema = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      document.documentElement.lang = idioma === 'en' ? 'en' : 'pt-BR';
+      document.documentElement.setAttribute('data-tema', tema);
+      document.documentElement.style.setProperty('--escala', escala);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo" id="pular-link" data-i18n="Pular para o conteúdo">Pular para o conteúdo</a>
+
+  <div class="app">
+    <header class="barra" id="barra">
+      <a class="marca" href="#painel" aria-label="Aprenda C, ir para o painel" data-i18n-aria="Aprenda C, ir para o painel">
+        <span class="marca-lampadas" aria-hidden="true"><span></span><span class="acesa"></span><span></span></span>
+        <span class="marca-nome" data-i18n="Aprenda C">Ciência da Computação</span>
+      </a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="navegacao" data-i18n="Menu">Menu</button>
+      <nav class="navegacao" id="navegacao" aria-label="Principal" data-i18n-aria="Principal">
+        <ul>
+          <li><a href="#painel" data-rota="painel" data-i18n="Painel">Painel</a></li>
+          <li><a href="#curriculo" data-rota="curriculo" data-i18n="Linguagem C">Linguagem C</a></li>
+          <li><a href="#elixir" data-rota="elixir" data-i18n="Elixir">Elixir</a></li>
+          <li><a href="#dartflutter" data-rota="elixir" data-i18n="Flutter">Flutter</a></li>
+          <li><a href="#glossario" data-rota="glossario" data-i18n="Glossário">Glossário</a></li>
+          <li><a href="#busca" data-rota="busca" data-i18n="Buscar">Buscar</a></li>
+          <li><a href="#historico" data-rota="historico" data-i18n="Histórico">Histórico</a></li>
+          <li><a href="#idiomas" data-rota="idiomas" data-i18n="Idiomas">Idiomas</a></li>
+          <li><a href="#preferencias" data-rota="preferencias" data-i18n="Preferências">Preferências</a></li>
+        </ul>
+        <div class="navegacao-rodape">
+          <div class="seletor-idioma" role="group" aria-labelledby="rotulo-idioma">
+            <span class="seletor-rotulo" id="rotulo-idioma">Idioma / Language</span>
+            <span class="seletor-botoes">
+              <button type="button" data-idioma="pt" lang="pt-BR" aria-pressed="true">Português</button>
+              <button type="button" data-idioma="en" lang="en" aria-pressed="false">English</button>
+            </span>
+          </div>
+          <button class="botao-tema" id="botao-tema" type="button">Usar tema escuro</button>
+          <p class="situacao-salvamento" id="situacao-salvamento" aria-live="polite"></p>
+        </div>
+      </nav>
+    </header>
+
+    <main class="principal" id="conteudo" tabindex="-1">
+      <noscript><p class="aviso-noscript">Esta plataforma precisa de JavaScript ativado para funcionar. This platform needs JavaScript to work.</p></noscript>
+    </main>
+  </div>
+
+  <div class="avisos" id="avisos" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Núcleo e idiomas (sem dependências externas; funciona até abrindo o arquivo direto do disco) -->
+  <script src="js/nucleo/util.js"></script>
+  <script src="js/nucleo/i18n.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/nucleo/destaque.js"></script>
+  <script src="js/nucleo/trilhas.js"></script>
+  <!-- Conteúdo em português (original) -->
+  <script src="conteudo/curriculo.js"></script>
+  <script src="conteudo/glossario.js"></script>
+  <script src="conteudo/m01/a01.js"></script>
+  <script src="conteudo/m01/a02.js"></script>
+  <script src="conteudo/m01/a03.js"></script>
+  <script src="conteudo/m01/a04.js"></script>
+  <script src="conteudo/m01/a05.js"></script>
+  <script src="conteudo/m01/a06.js"></script>
+  <script src="conteudo/m01/a07.js"></script>
+  <script src="conteudo/m01/a08.js"></script>
+  <script src="conteudo/m01/avaliacao.js"></script>
+  <script src="conteudo/m01/desafio.js"></script>
+  <!-- Trilha Elixir, em português -->
+  <script src="conteudo/elixir/curriculo.js"></script>
+  <script src="conteudo/elixir/glossario.js"></script>
+  <script src="conteudo/elixir/ex00/a01.js"></script>
+  <script src="conteudo/elixir/ex00/a02.js"></script>
+  <script src="conteudo/elixir/ex00/a03.js"></script>
+  <script src="conteudo/elixir/ex00/a04.js"></script>
+  <script src="conteudo/elixir/ex00/a05.js"></script>
+  <script src="conteudo/elixir/ex00/a06.js"></script>
+  <script src="conteudo/elixir/ex00/a07.js"></script>
+  <script src="conteudo/elixir/ex00/a08.js"></script>
+  <script src="conteudo/elixir/ex00/avaliacao.js"></script>
+  <script src="conteudo/elixir/ex00/desafio.js"></script>
+  <!-- Conteúdo em inglês (mesmos ids, mesma estrutura) -->
+  <script src="conteudo/en/curriculo.js"></script>
+  <script src="conteudo/en/glossario.js"></script>
+  <script src="conteudo/en/m01/a01.js"></script>
+  <script src="conteudo/en/m01/a02.js"></script>
+  <script src="conteudo/en/m01/a03.js"></script>
+  <script src="conteudo/en/m01/a04.js"></script>
+  <script src="conteudo/en/m01/a05.js"></script>
+  <script src="conteudo/en/m01/a06.js"></script>
+  <script src="conteudo/en/m01/a07.js"></script>
+  <script src="conteudo/en/m01/a08.js"></script>
+  <script src="conteudo/en/m01/avaliacao.js"></script>
+  <script src="conteudo/en/m01/desafio.js"></script>
+  <!-- Elixir track, in English -->
+  <script src="conteudo/en/elixir/curriculo.js"></script>
+  <script src="conteudo/en/elixir/glossario.js"></script>
+  <script src="conteudo/en/elixir/ex00/a01.js"></script>
+  <script src="conteudo/en/elixir/ex00/a02.js"></script>
+  <script src="conteudo/en/elixir/ex00/a03.js"></script>
+  <script src="conteudo/en/elixir/ex00/a04.js"></script>
+  <script src="conteudo/en/elixir/ex00/a05.js"></script>
+  <script src="conteudo/en/elixir/ex00/a06.js"></script>
+  <script src="conteudo/en/elixir/ex00/a07.js"></script>
+  <script src="conteudo/en/elixir/ex00/a08.js"></script>
+  <script src="conteudo/en/elixir/ex00/avaliacao.js"></script>
+  <script src="conteudo/en/elixir/ex00/desafio.js"></script>
+  <script src="js/nucleo/correcao.js"></script>
+  <script src="js/nucleo/armazenamento.js"></script>
+  <script src="js/nucleo/progresso.js"></script>
+  <script src="js/nucleo/cpu.js"></script>
+  <!-- Interface -->
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/ui/exercicio.js"></script>
+  <script src="js/ui/simulador-cpu.js"></script>
+  <script src="js/ui/passos.js"></script>
+  <script src="js/telas/boas-vindas.js"></script>
+  <script src="js/telas/painel.js"></script>
+  <script src="js/telas/curriculo.js"></script>
+  <script src="js/telas/modulo.js"></script>
+  <script src="js/telas/aula.js"></script>
+  <script src="js/telas/avaliacao.js"></script>
+  <script src="js/telas/desafio.js"></script>
+  <script src="js/telas/glossario.js"></script>
+  <script src="js/telas/busca.js"></script>
+  <script src="js/telas/historico.js"></script>
+  <script src="js/telas/idiomas.js"></script>
+  <script src="js/telas/preferencias.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
